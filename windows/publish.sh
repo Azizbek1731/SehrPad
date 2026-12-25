@@ -5,6 +5,8 @@
 #   MIN=1.2.0 LIST_ONLY=1 windows/publish.sh    make the version that is already out required
 set -euo pipefail
 cd "$(dirname "$0")"
+# git GitHub'ga gh hisobi orqali kiradi; umumiy git sozlamalari o'zgarmaydi.
+export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=credential.https://github.com.helper GIT_CONFIG_VALUE_0='!gh auth git-credential'
 REPO=Azizbek1731/SehrPad; TAG=windows; KEY="${SEHRPAD_WINDOWS_KEY:-$HOME/.sehrpad/windows-update.pem}"
 V=$(cat VERSION); MIN="${MIN:-}"
 [ -f "$KEY" ] || { echo "No signing key: without it no installed copy accepts the update"; exit 1; }

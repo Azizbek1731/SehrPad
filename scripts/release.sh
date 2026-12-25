@@ -2,10 +2,13 @@
 # Yangi versiyani hammaga chiqaradi, Mac va Windows birga:
 #   ./scripts/release.sh 1.0.1 "Nima yangi"
 #   MIN=1.0.1 ./scripts/release.sh 1.0.1 "Nima yangi"    1.0.1 dan eskilar uchun MAJBURIY yangilanish
+#   FAQAT_MAC=1 ./scripts/release.sh 1.0.1 "Nima yangi"    Windows'siz
 # Kerak: gh dasturi (bir marta `gh auth login`), Keychain'dagi "Sehrpad Signing" sertifikati va ~/.sehrpad/windows-update.pem kaliti.
 # Shu ikki kalit yo'qolsa, o'rnatilgan nusxalar yangilanishni qabul qilmay qo'yadi: zaxira nusxasini saqlang, repoga qo'shmang.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+# git GitHub'ga gh hisobi orqali kiradi; umumiy git sozlamalari o'zgarmaydi.
+export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=credential.https://github.com.helper GIT_CONFIG_VALUE_0='!gh auth git-credential'
 REPO=Azizbek1731/SehrPad; V="${1:-}"; NOTE="${2:-Sehrpad $V}"; MIN="${MIN:-}"
 xato() { echo "✗ $*" >&2; exit 1; }
 eng_katta() { printf '%s\n%s\n' "$1" "$2" | sort -V | tail -1; }
@@ -37,5 +40,6 @@ echo "{\"version\":\"$V\"${MIN:+,\"minimum\":\"$MIN\"}}" > "$W/update.json"; plu
 git add -A; git diff --cached --quiet || git commit -q -m "Sehrpad $V"
 git push -q origin main
 gh release create "v$V" "$W/Sehrpad.zip" "$W/update.json" --repo $REPO --target "$(git rev-parse HEAD)" --latest --title "Sehrpad $V" --notes "$NOTE"
+[ -z "${FAQAT_MAC:-}" ] || { echo "✓ Mac uchun chiqdi. Windows keyinroq: ./windows/publish.sh \"$NOTE\""; exit 0; }
 echo "✓ Mac uchun chiqdi. Windows nusxasi GitHub'da yig'ilyapti (taxminan 10–15 daqiqa), oynani yopmang."
 MIN="$MIN" ./windows/publish.sh "$NOTE"

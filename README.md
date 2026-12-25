@@ -8,7 +8,7 @@
 
 Bitta tugmani bosib turing: ovoz, yorqinlik, video va ilovalar barmog‘ingiz ostida.<br>Qo‘yib yuborsangiz, yana oddiy trackpad.
 
-[**⬇ Mac uchun yuklab olish**](https://github.com/Azizbek1731/SehrPad/releases/latest/download/Sehrpad.zip) · [**⬇ Windows uchun yuklab olish**](https://github.com/Azizbek1731/SehrPad/releases/download/windows/Sehrpad-Setup.exe)
+[**⬇ Mac uchun yuklab olish**](https://github.com/Azizbek1731/SehrPad/releases/latest/download/Sehrpad.zip) · **Windows: tez orada**
 
 **O‘zbekcha** · [English](README.en.md)
 
@@ -44,7 +44,9 @@ macOS 26 yoki yangirog‘i va Apple Silicon (M1 va keyingilari) kerak.
 
 > Ogohlantirish ilova Apple’ning pullik tekshiruvidan (notarizatsiya) o‘tmagani uchun chiqadi.
 
-## Windows’ga o‘rnatish
+## Windows’ga o‘rnatish (tez orada)
+
+> Windows versiyasi hali chiqmagan, sinovdan o‘tgach shu yerda paydo bo‘ladi. Quyidagi havolalar o‘shanda ishlaydi.
 
 Windows 10 (2004) yoki yangirog‘i va **precision touchpad** kerak.
 

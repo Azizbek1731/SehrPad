@@ -341,7 +341,7 @@ enum SelfTest {
         if mode != "haqiqiy" { u.fetch = { Updater.manifest(Data(#"{"version":"1.2.2"\#(must ? #","minimum":"1.2.2""# : "")}"#.utf8)) } }
         func version() -> String { NSDictionary(contentsOf: app.appending(path: "Contents/Info.plist"))?["CFBundleShortVersionString"] as? String ?? "?" }
         func wait(_ s: Double, _ ok: () -> Bool) -> Bool { let t = Date(); while !ok(), Date().timeIntervalSince(t) < s { spin(0.1) }; return ok() }
-        check(Updater.current == "1.2.1" && app.path.contains("/scratchpad/"), "sinov nusxasi")
+        check((mode == "haqiqiy" || Updater.current == "1.2.1") && app.path.contains("/scratchpad/"), "sinov nusxasi")
         check(u.official == !mode.hasSuffix("kod"), "rasmiy imzo: \(u.official)")
         if mode == "ochirilgan" { c.settings.autoUpdate = false; idle = 999 }
         if mode == "panel" { idle = 999; c.open() }

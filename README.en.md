@@ -8,7 +8,7 @@
 
 Hold one key: volume, brightness, video and apps are under your finger.<br>Let go and it is a normal trackpad again.
 
-[**⬇ Download for Mac**](https://github.com/Azizbek1731/SehrPad/releases/latest/download/Sehrpad.zip) · [**⬇ Download for Windows**](https://github.com/Azizbek1731/SehrPad/releases/download/windows/Sehrpad-Setup.exe)
+[**⬇ Download for Mac**](https://github.com/Azizbek1731/SehrPad/releases/latest/download/Sehrpad.zip) · **Windows: coming soon**
 
 [O‘zbekcha](README.md) · **English**
 
@@ -45,6 +45,8 @@ Needs macOS 26 or later and Apple silicon.
 > The warning appears because the app has not been through Apple’s paid notarisation.
 
 ## Install on Windows
+
+> Coming soon: the Windows version is not out yet. The links below will work once it has been tested and released.
 
 Needs Windows 10 (2004) or later and a **precision touchpad**.
 
