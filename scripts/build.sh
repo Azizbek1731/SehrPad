@@ -39,5 +39,6 @@ plutil -lint -s "$A/Contents/Info.plist"
 ID="Sehrpad Signing"
 security find-identity -p codesigning | grep -q "$ID" || ID="-"
 xattr -cr "$A"
+strip -S "$A/Contents/MacOS/Sehrpad" # yig'ilgan kompyuterdagi papka yo'llari tarqalmasin
 codesign --force --options runtime -s "$ID" "$A"
 codesign --verify --strict "$A" && echo "Tayyor: $A"

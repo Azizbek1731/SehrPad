@@ -8,7 +8,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 # git GitHub'ga gh hisobi orqali kiradi; umumiy git sozlamalari o'zgarmaydi.
-export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=credential.https://github.com.helper GIT_CONFIG_VALUE_0='!gh auth git-credential'
+export GIT_CONFIG_COUNT=2 GIT_CONFIG_KEY_0=credential.helper GIT_CONFIG_VALUE_0= GIT_CONFIG_KEY_1=credential.https://github.com.helper GIT_CONFIG_VALUE_1='!gh auth git-credential'
 REPO=Azizbek1731/SehrPad; V="${1:-}"; NOTE="${2:-Sehrpad $V}"; MIN="${MIN:-}"
 xato() { echo "✗ $*" >&2; exit 1; }
 eng_katta() { printf '%s\n%s\n' "$1" "$2" | sort -V | tail -1; }

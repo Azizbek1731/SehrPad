@@ -6,7 +6,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 # git GitHub'ga gh hisobi orqali kiradi; umumiy git sozlamalari o'zgarmaydi.
-export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=credential.https://github.com.helper GIT_CONFIG_VALUE_0='!gh auth git-credential'
+export GIT_CONFIG_COUNT=2 GIT_CONFIG_KEY_0=credential.helper GIT_CONFIG_VALUE_0= GIT_CONFIG_KEY_1=credential.https://github.com.helper GIT_CONFIG_VALUE_1='!gh auth git-credential'
 REPO=Azizbek1731/SehrPad; TAG=windows; KEY="${SEHRPAD_WINDOWS_KEY:-$HOME/.sehrpad/windows-update.pem}"
 V=$(cat VERSION); MIN="${MIN:-}"
 [ -f "$KEY" ] || { echo "No signing key: without it no installed copy accepts the update"; exit 1; }
